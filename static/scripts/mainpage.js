@@ -114,6 +114,9 @@ function insert_advanced_data(datapacket, roomdata) {
 
   room_heat_input = document.getElementById("room_energy_input");
   room_heat_input.innerHTML = roomdata.room_energy_delta;
+
+  dewpoint_container = document.getElementById("dewpoint");
+  dewpoint_container.innerHTML = roomdata.dew_point;
 }
 
 async function gather_temp_data() {

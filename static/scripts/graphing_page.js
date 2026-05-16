@@ -164,7 +164,7 @@ var sample_rates = {
   day: [3, 10],
   week: [1, 3, 5, 10],
   month: [1],
-  year: [1, 3, 5, 10],
+  year: [1, 3, 5, 10, 30],
 };
 var tempChart = null;
 

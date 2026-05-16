@@ -29,6 +29,10 @@
 - Make data transfer tool to generate data for synthetic sensors with historical data
 - Plot other significant data like stddev, stabilityscore, averages etc
 - Sensor selector on mainpage
+- Click metric and see the raw data as a way to troubleshoot
+- Sensor histogram for a visual representation of the distribution of readings per sensor
+  - also a visual std-dev plot on top of the histogram, being interactive
+- p10, p50 and p90 values per sensor
 
 <h2>One day:</h2>
 
@@ -56,6 +60,16 @@
   - Stats regarding what i have eaten
   - Suggest meals using the ingredients i have in store
   - Image recognition to find expiration dates and whether its BB or use by
+  - Recipe checker => scrapes website for ingredients and checks whether everything is in stock
+  - X items closest to their expiry date?
+  - Recipt scanner to track data
+  - Estimate when thing will run out given previous trends
+
+- Alert module
+  - Warnings and alerts on a central page so they can be analyzed and cleared
+
+- FR24
+  - closest plane etc
 
 - Device monitor amd cyber stuff
   - CPU, RAM, disk stats

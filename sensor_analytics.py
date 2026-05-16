@@ -1,5 +1,6 @@
 import sqlite3
 import config
+import math
 from time import sleep
 from datetime import datetime
 
@@ -202,6 +203,11 @@ class Sensor_analytics:
         predicted_median_room_temp = (predicted_floor_temp + predicted_roof_temp)/2
         predicted_room_heat = self.calculate_room_specific_heat_kwh(predicted_median_room_temp)
 
-        return {"avg_room_temp": round(median_room_temp, 2), "room_spec_heat": round(actual_room_heat*1000, 2), "room_energy_delta": round((predicted_room_heat - actual_room_heat)*1000, 2)}
+        #dew point
+        room_humidity = live_data_packet[config.dew_point_reference_sensor]["reading"]
+        gammaRH = math.log(room_humidity/100) + ((17.625*median_room_temp)/(243.04 + median_room_temp))
+        dew_point = (243.04 * gammaRH)/(17.625 - gammaRH)
+
+        return {"avg_room_temp": round(median_room_temp, 2), "room_spec_heat": round(actual_room_heat*1000, 2), "room_energy_delta": round((predicted_room_heat - actual_room_heat)*1000, 2), "dew_point": round(dew_point, 2)}
 
 analytics = Sensor_analytics()

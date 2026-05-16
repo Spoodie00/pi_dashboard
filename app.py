@@ -72,6 +72,10 @@ def get_logger_status():
      
      return json.dumps(False)
 
+@app.route("/stats")
+def stats_page():
+     return flask.render_template("stats.html.j2")
+
 @app.route("/api/test")
 def test_endpoint():
      print(flask.request.args)

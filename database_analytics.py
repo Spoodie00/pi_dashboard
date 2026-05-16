@@ -187,12 +187,15 @@ class db_fetcher:
           window = window[1:] + [element]
 
         #Compute rate of change
-        hourly_delta_tuples = dataset[:5]
+        hourly_delta_tuples = dataset[:config.rate_of_change_num_values]
+        if 60 % config.rate_of_change_num_values != 0:
+          raise ValueError("60 divided by rate_of_change_num_values is not 0")
+
         hourly_delta_readings = []
         for read_tuple in hourly_delta_tuples:
           hourly_delta_readings.append(read_tuple[1])
 
-        hourly_delta_val = (dataset[0][1] - (sum(hourly_delta_readings)/len(hourly_delta_readings)))*12
+        hourly_delta_val = (dataset[0][1] - (sum(hourly_delta_readings)/len(hourly_delta_readings)))*(60/config.rate_of_change_num_values)
         output[sensor]["hourly_delta"] = round(hourly_delta_val, 2)
 
         #Compute trend

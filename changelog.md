@@ -1,5 +1,10 @@
 <h2></h2>
 
+- Added dewpoint to adv. live data
+- Added trend settings
+
+<h2>25.01.2026</h2>
+
 - Added an advanced view on the live page with a bunch of interesting datapoints both per sensor and for the system as a whole
 - Datalogger status indicator
 - Added configurable units and hardware name config on a per sensor basis

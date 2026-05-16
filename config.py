@@ -4,7 +4,6 @@ database_directory = "/home/mads/Documents/Temp_logging_project/sensor_database.
 min_num_readings = 15
 sensor_logger_cycle_sleep_time = 60
 midnight_buffer_sec = 100
-roof_floor_delta_sensors = ["floor_desk", "head_height_desk"]
 
 ceiling_height = 250 #cm
 room_air_volume = 25.57696 #m3   empty = 26.875  standard = 25.57696 (kommode = 0.23104, seng = 1.044, skap = 1.176, annet = 1.024)
@@ -15,11 +14,16 @@ room_data_sensors = [{"name": "floor_desk_temperature", "height": 0}, {"name": "
 units = {"temperature": "°C", "humidity": "%"}
 datalogger_filename = "datalogger.py"
 
+roof_floor_delta_sensors = ["floor_desk", "head_height_desk"]
+
+dew_point_reference_sensor = "head_height_desk_humidity"
+
 #Live data params
 sensor_rising_threshold = 1
 sensor_sinking_threshold = 1
 extremes_no_of_points_each_side = 50
 extremes_local_threshold = 0.5
+rate_of_change_num_values = 15
 
 #Masterlist of all sensors and their properties, all other scripts pull from this list when dealing with sensors directly
 

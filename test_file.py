@@ -1,1 +1,3 @@
-print(37246727 > None)
+import math
+
+print(math.log(2.7))
