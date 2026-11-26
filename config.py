@@ -1,9 +1,12 @@
 from drivers import Read_ds18b20, Read_sht3x
 
-database_directory = "/home/mads/Documents/Temp_logging_project/sensor_database.db"
+#database_directory = "/home/mads/Documents/Temp_logging_project/sensor_database.db"
+database_directory = "C:\\Users\\mads\\Documents\\pi_dashboard\\sensor_database.db"
 min_num_readings = 15
 sensor_logger_cycle_sleep_time = 60
 midnight_buffer_sec = 100
+
+stats_significant_digits = 2
 
 ceiling_height = 250 #cm
 room_air_volume = 25.57696 #m3   empty = 26.875  standard = 25.57696 (kommode = 0.23104, seng = 1.044, skap = 1.176, annet = 1.024)
@@ -51,6 +54,6 @@ sensor_masterlist = {
         "display_name": "Head height",
         "info": "A temperature and humidity board",
         "target_vals": {"temperature": 21, "humidity": 25},
-        "units": {"temperature": "°C", "humidity": "%"}
+        "units": {"temperature": "°C", "humidity": "%RH"}
     }
 }

@@ -1,11 +1,13 @@
-import board
-import busio
-import adafruit_sht31d
+#import board
+#import busio
+#import adafruit_sht31d
 from time import sleep
-i2c = busio.I2C(board.SCL, board.SDA)
+import random
+#i2c = busio.I2C(board.SCL, board.SDA)
 
 class Sensor:
     def __init__(self, **kwargs):
+        self.debug = True
         for key, value in kwargs.items():
             setattr(self, key, value)
 
@@ -28,20 +30,30 @@ class Sensor:
 class Read_sht3x(Sensor):
     def __init__(self, **params):
         super().__init__(**params)
-        self.device = adafruit_sht31d.SHT31D(i2c, self.address)
+        if not self.debug:
+            self.device = adafruit_sht31d.SHT31D(i2c, self.address)
 
     def get_data(self):
-        output = {"temperature": round(self.device.temperature, 4),
-                "humidity": round(self.device.relative_humidity, 4)}
+        if self.debug:
+            output = {"temperature": round(random.uniform(0.5, 6.7), 4),
+            "humidity": round(random.uniform(0.5, 6.7), 4)}
+
+        else:    
+            output = {"temperature": round(self.device.temperature, 4),
+                    "humidity": round(self.device.relative_humidity, 4)}
         return output
 
 class Read_ds18b20(Sensor):
     def __init__(self, **params):
         super().__init__(**params)
-        self.path = f"/sys/bus/w1/devices/{self.address}/w1_slave"
+        if not self.debug:
+            self.path = f"/sys/bus/w1/devices/{self.address}/w1_slave"
 
     def get_data(self):
-        with open(self.path, "r") as f:
-            data = f.read()
-        temp_string = data.split("t=")[1]
-        return {"temperature": round(float(temp_string) / 1000, 4)}
+        if self.debug:
+            return {"temperature": round(random.uniform(0.5, 6.7), 4)}
+        else:
+            with open(self.path, "r") as f:
+                data = f.read()
+            temp_string = data.split("t=")[1]
+            return {"temperature": round(float(temp_string) / 1000, 4)}

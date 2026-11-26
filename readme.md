@@ -12,6 +12,7 @@
 
 <h2>Misc:</h2>
 
+- Change the "get sensor på alias" method to work with the DB name
 - Expand stats page
 - Average data around wake-up and bedtime
 - It is possible to estimate when im home or asleep?
@@ -50,10 +51,23 @@
 
 <h2>New Modules:</h2>
 
+- Notification system
+  - use gotify or ntfy.sh or something to send alerts to phone (discord webhook alternatively?)
+  - Determine if its possible to send commands back to server and get a response
+
 - Politiloggen dashboard
   - Collect and store events nearby
   - Display on map
   - Send email to user when specific event category is logged
+
+- Electricity spot price widget
+  - Small widget on dashboard showing live electricity price
+
+- Public transport and busstop dashboard
+  - Set target departure to recieve warnings
+  - Track location of said bus
+  - Store and plot delay data
+  - Departure board
 
 - Pantry storage system
   - sort by location/date/category
@@ -64,6 +78,7 @@
   - X items closest to their expiry date?
   - Recipt scanner to track data
   - Estimate when thing will run out given previous trends
+  - Input recipe and tell me what i need to buy
 
 - Alert module
   - Warnings and alerts on a central page so they can be analyzed and cleared
@@ -81,6 +96,34 @@
 
 - Weather module
   - Predict/list rain/snow during the day
+
+- Grocery store module (kassal.app)
+  - Integrate with pantry storage module to get item names using EAN code
+  - Track price of most bought items over time using a cron job or similar
+  - Log and plot stats of shopping trips
+  - Auto-add to DB using computer vision and reciepts
+  - Compare prices between stores
+  - Burn-rate logging the consumption-rate of items
+  - Alert when stock is low
+  - Unitprice normalization
+  - Can i somehow aggregate my consumables and cross-reference with discounts to know when to buy stuff
+
+- FINN module
+  - Track price of items over time
+  - Alerts for really cheap listing
+  - Stats on median list time, how quickly it sells, etc
+  - Track price of individual listings and alert when price drops
+  - Active inventory stats on Finn
+  - Extract more trends using said data
+  - Exclude mode to exclude tags i dont want
+  - Log descriptions of all items
+  - Store all avaliable data about a listing to ensure it isnt lost if deleted and reposted
+
+- Reddit tracker
+  - Stats on /r/norge
+  - Plot share of domains of links posted?
+  - Use "best X" threads to map sentiment and pin down user favorites on a live map
+  - Stats for users/comments/activity/timeofday etc?
 
 <h2>Completed items:</h2>
 

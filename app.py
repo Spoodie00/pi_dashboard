@@ -31,10 +31,9 @@ def fetch_adv_live_data():
 @app.route("/api/fetch_sensor_data", methods=["GET"])
 def fetch_data():
      global live_data
-     global adv_live_data
      ts = datetime.now().timestamp()
      if ts > (live_data["ts"] + 60):
-          live_data = {"data": registry.get_all_sensor_data(pretty=True), "ts": ts}
+          live_data = {"data": fetch_from_db.get_live_data(), "ts": ts}
      return live_data["data"]
 
 @app.route("/api/fetch_room_data")
@@ -46,11 +45,21 @@ def fetch_room_data():
 @app.route("/api/graph_data", methods=["GET"])
 def fetch_graph_data():
      day_delta = flask.request.args.get("day_delta")
-     sensors = flask.request.args.get("sensors")
+     sensors = flask.request.args.get("sensors") or "[]"
      sampling = flask.request.args.get("sampling")
      sensor_list = json.loads(sensors)
      formatted_dict = fetch_from_db.graph_data(day_delta, sampling, sensor_list)
      return formatted_dict
+
+@app.route("/api/stats/fetch_minmax", methods=["GET"])
+def fetch_minmax():
+     ts = flask.request.args.get("ts")
+     return fetch_from_db.gather_minmax_stats(ts)
+
+@app.route("/api/stats/fetch_stddevs", methods=["GET"])
+def fetch_stddevs():
+     ts = flask.request.args.get("ts")
+     return fetch_from_db.gather_stddevs(ts)
 
 @app.route("/graph")
 def grab_data_from_storage():
@@ -62,6 +71,7 @@ def get_avaliable_sensors():
 
 @app.route("/api/logger_status")
 def get_logger_status():
+     return json.dumps(False)
      filename = config.datalogger_filename
      pytonProcess = subprocess.check_output(f"ps -ef | grep {filename}",shell=True).decode()
      pytonProcess = pytonProcess.split('\n')

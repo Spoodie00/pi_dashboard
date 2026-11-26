@@ -14,8 +14,22 @@
   margin-right: 30px;
 }
 
+.tab_buttons {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.tab_buttons.active {
+  background-color: lightgray;
+}
+
 .date_selector_button {
   font-size: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .date_selector_button.active {
@@ -23,25 +37,30 @@
 }
 
 .date_selector_div {
-  display: flex;
+  display: none;
   width: 50%;
   justify-content: center;
   gap: 20px;
+  margin-bottom: 30px;
 }
 
 .data_container {
-  display: none;
+  display: flex;
   justify-content: center;
   align-items: stretch;
   gap: 0;
   margin-top: 30px;
 }
 
+.data_containerr {
+  display: none;
+}
+
 .data_column {
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding: 50px;
   padding-top: 30px;
   padding-bottom: 30px;
 }
@@ -91,4 +110,8 @@
 
 .data_container.active {
   display: flex;
+}
+
+.bottom_buffer {
+  margin-bottom: 100px;
 }

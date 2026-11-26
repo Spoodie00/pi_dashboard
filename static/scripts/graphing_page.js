@@ -1,6 +1,6 @@
-async function gather_temp_data(date, sensors, sample) {
+async function gather_temp_data(date_delta, sensors, sample) {
   var json_list = JSON.stringify(sensors);
-  const url = `/api/graph_data?day_delta=${date}&sensors=${json_list}&sampling=${sample}`;
+  const url = `/api/graph_data?day_delta=${date_delta}&sensors=${json_list}&sampling=${sample}`;
   const response = await fetch(url);
   const datapacket = await response.json();
   console.log(datapacket);

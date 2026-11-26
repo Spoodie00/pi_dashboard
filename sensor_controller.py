@@ -17,10 +17,10 @@ class Sensor_registry:
             for reading_name, value in sensor_object.read(sensor_object.address).items():
                 dict_key = f"{sensor_alias}_{reading_name}"
                 if pretty:
-                    unit = sensor_object.units[reading_name]
-                    reading_dict[dict_key] = {"reading": value, "unit": unit, "display_name": f"{sensor_object.display_name} {reading_name}"}
+                    reading_dict[dict_key] = {"reading": value}
                 else:
                     reading_dict[dict_key] = value
+
         return reading_dict
     
     def get_avaliable_sensors(self):
@@ -49,6 +49,7 @@ class Sensor_registry:
                 del altered_subdict["parameters"]
                 del altered_subdict["units"]
                 del altered_subdict["target_vals"]
+                del altered_subdict["read_class"]
                 output[f"{subdict["alias"]}_{param}"] = altered_subdict
         return output
 
@@ -63,7 +64,7 @@ class Sensor_registry:
         return sens_obj.parameters
     
     def get_sensor_display_name(self, sens_obj):
-        return "{sens_obj.display_name}_{}"
+        return sens_obj.display_name
     
     def get_sensor_color(self, sens_obj, param):
         if not hasattr(sens_obj, "colors"):

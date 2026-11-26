@@ -1,4 +1,36 @@
-<h2></h2>
+<h2>27.11.2026</h2>
+
+<h3> New features: </h3>
+
+- Implemented a functioning stats page with all metrics connected to the backend
+- Added cache for the stats page
+- Added a band65 and band95 metric to the "avg & std. dev." section of the stats page
+- Added units to all values across all pages
+
+<h3> UI: </h3>
+
+- Reworked the selection system on the stats page
+
+<h3> Deprecations: </h3>
+
+- Deprecated the facts tab in stats
+
+<h3> Bugfixes: </h3>
+
+- Fixed humidity showing as % instead of %RH
+
+<h3> Miscellaneous changes, improvements and backend-work: </h3>
+
+- Rewritten the stats-page to work with the new database
+- Improved and attempted to standardize the JSON structure provided by the backend through Flask
+- Altered the structure of the stats page so that only the requested views are loaded from the db
+- Removed the default stats page view in favor of having the user actively choose the view(s
+- Refactored stats.js and removed the "tab" solution in favour of on-demand grids
+- Minor adjustments to drivers and analytics so the live view doesnt need the pi connected (replaced by random values)
+- Minor adjustments to drivers and analytics so everything can be tested even with only old data
+- Updated the TODO with a ton of new plans/ideas
+
+<h2>29.01.2026</h2>
 
 - Added dewpoint to adv. live data
 - Added trend settings
